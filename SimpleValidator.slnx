@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SimpleValidator.Tests/SimpleValidator.Tests.csproj" />
+  <Project Path="SimpleValidator/SimpleValidator.csproj" />
+</Solution>
