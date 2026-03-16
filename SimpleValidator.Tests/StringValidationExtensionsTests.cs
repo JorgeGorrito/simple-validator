@@ -97,4 +97,42 @@ public class StringValidationExtensionsTests
         Assert.NotNull(error);
         Assert.Equal(customMsg, error.ToString());
     }
+
+    [Fact]
+    public void String_Validator_WhenMeetsRules_IsValid()
+    {
+        // Arrange
+        string stringToValidate = "Hello!";
+        var validator = new Validator<string>();
+        validator
+            .RuleFor(text => text)
+            .MaxLength(10)
+            .Required();
+
+        // Act
+        var result = validator.Validate(stringToValidate);
+
+        // Assert
+        Assert.True(result.IsValid);
+        Assert.Empty(result.Errors);
+    }
+
+    [Fact]
+    public void String_Validator_WhenFailsRules_IsNotValid()
+    {
+        // Arrange
+        string stringToValidate = "Hello, World!"; // Length is 13
+        var validator = new Validator<string>();
+        validator
+            .RuleFor(text => text)
+            .MaxLength(10)
+            .Required();
+
+        // Act
+        var result = validator.Validate(stringToValidate);
+
+        // Assert
+        Assert.False(result.IsValid);
+        Assert.NotEmpty(result.Errors);
+    }
 }

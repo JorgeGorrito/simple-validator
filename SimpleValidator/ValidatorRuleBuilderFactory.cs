@@ -21,11 +21,13 @@ public class ValidatorRuleBuilderFactory<TInstance>
         if (body is UnaryExpression unaryExpression)
             body = unaryExpression.Operand;
 
-        if (body is not MemberExpression memberExpression)
+        if (body is ParameterExpression parameterExpression)
+            fieldName = parameterExpression.Name ?? "Value";
+        else if (body is MemberExpression memberExpression)
+            fieldName = memberExpression.Member.Name;
+        else
             throw new ArgumentException($"The expression `{nameof(fieldSelectorExpression)}` is not a valid property.");
         
-        fieldName = memberExpression.Member.Name;     
-
         return new ValidatorRuleBuilder<TInstance, TField>(fieldSelector, fieldName, _addRule);
     }
 }
