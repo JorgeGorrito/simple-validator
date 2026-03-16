@@ -62,6 +62,37 @@ if (!result.IsValid)
 }
 ```
 
+## Validating Primitive Types & Single Fields (Always-Valid Entities)
+
+Validation is not only for entire objects. In Domain-Driven Design (DDD), it is highly common to validate single values *before* they update the state of your entity, or when creating Value Objects. **SimpleValidator** fully supports validating primitive types directly using the `x => x` expression.
+
+```csharp
+public class Product
+{
+    public string Name { get; private set; }
+
+    // Validate a single value when a business rule asks to change it
+    public void ChangeName(string newName)
+    {
+        var nameValidator = new Validator<string>();
+        nameValidator.RuleFor(x => x)
+            .Required("Name is required.")
+            .Length(3, 50);
+
+        var result = nameValidator.Validate(newName); // Validate the raw value
+
+        if (!result.IsValid)
+        {
+            throw new ArgumentException($"Invalid name: {result.Errors[0]}");
+        }
+
+        Name = newName;
+    }
+}
+```
+
+This ensures your entity remains in a valid state exactly when the business operation occurs, rather than waiting for an external generic validator mapped over the whole class.
+
 ## Creating Custom Validation Rules
 
 It's easy to extend `SimpleValidator` with your own project-specific logic. Since the API is based on extension methods over `IValidatorRuleBuilder<TInstance, TField>`, you simply write a static extension method that calls `.Must(...)`.
