@@ -1,17 +1,13 @@
 ﻿namespace SimpleValidator;
 
-public class ValidatorError : IValidatorError
+public sealed record ValidatorError : IValidatorError
 {
     public string Message { get; init; }
+    public string Code { get; init; }
 
-    public ValidatorError(string message)
+    public ValidatorError(string message, string code)
     {
-        Message = message;
+        Message = message ?? throw new ArgumentNullException(nameof(message));
+        Code = code ?? String.Empty;
     }
-
-    public override string ToString()
-    {
-        return Message;
-    }
-
 }

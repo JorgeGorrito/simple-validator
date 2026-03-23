@@ -2,5 +2,6 @@
 
 public interface IValidatorError
 {
-    string ToString();
+    string Message { get; }
+    string Code { get;  }
 }
