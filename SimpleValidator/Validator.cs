@@ -23,19 +23,22 @@ public class Validator<TInstance>
 
     public ValidatorResult Validate(TInstance instance)
     {
-        var errors = new List<IValidatorError>();
+        List<IValidatorError>? errors = null;
 
         foreach (var rule in _rules)
         {
             var error = rule.Execute(instance);
             if (error is not null)
             {
+                errors ??= new List<IValidatorError>();
                 errors.Add(error);
                 if (StopOnFirstError)
                     break;
             }
         }
 
-        return new ValidatorResult(errors.AsReadOnly());
+        return errors is null
+            ? ValidatorResult.Success 
+            : new ValidatorResult(errors.AsReadOnly());
     }
 }

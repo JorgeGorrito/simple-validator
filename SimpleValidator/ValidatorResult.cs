@@ -1,12 +1,17 @@
 ﻿namespace SimpleValidator;
 
-public class ValidatorResult
+public readonly record struct ValidatorResult
 {
-    public IReadOnlyList<IValidatorError> Errors { get; }
-    public bool IsValid => Errors.Count == 0;
+    public readonly static ValidatorResult Success = default;
+
+    private readonly IReadOnlyList<IValidatorError>? _errors;
+
+    public IReadOnlyList<IValidatorError> Errors => _errors ?? Array.Empty<IValidatorError>();
+
+    public bool IsValid => _errors is null || _errors.Count == 0;
 
     public ValidatorResult(IReadOnlyList<IValidatorError> errors)
     {
-        Errors = errors;
+        _errors = errors;
     }
 }
